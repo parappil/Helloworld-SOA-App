@@ -1,0 +1,31 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<jpr:project xmlns:jpr="http://xmlns.oracle.com/ide/project">
+   <hash n="component-versions">
+      <value n="oracle.ide.model.Project" v="12.2.1.3.0"/>
+      <value n="oracle.jdevimpl.deploy.jDeploymentProject" v="12.2.1.3.0"/>
+      <value n="oracle.jdevimpl.webservices.WebServicesProject" v="12.2.1.3.0"/>
+      <value n="oracle.mds.internal.dt.deploy.MarDeployer" v="12.2.1.3.0"/>
+      <value n="oracle.mds.internal.dt.ide.MDSProject" v="12.2.1.3.0"/>
+      <value n="oracle.soa.ide.ext.designer.ca.CAProject" v="12.2.1.3.0"/>
+      <value n="oracle.toplink.workbench.addin.PLSQLProject" v="12.2.1.3.0"/>
+      <value n="oracle.toplink.workbench.addin.TopLinkProject" v="12.2.1.3.0"/>
+   </hash>
+   <list n="contentSets">
+      <string v="oracle.jdeveloper.model.PathsConfiguration/soaContentSet"/>
+      <string v="oracle.mds.internal.dt.ide.MDSProject/MDSContentSet"/>
+      <string v="oracle.jdeveloper.model.PathsConfiguration/javaContentSet"/>
+      <string v="oracle.ide.model.ResourcePaths/contentSet"/>
+      <string v="oracle.jdeveloper.offlinedb.model.OfflineDBProject/offlineDBContentSet"/>
+      <string v="oracle.toplink.workbench.addin.TopLinkProject/toplinkContentSet"/>
+      <string v="oracle.jdevimpl.deploy.jDeploymentProject/jDeploymentContentSet"/>
+   </list>
+   <value n="defaultPackage" v="HelloWorldSOA"/>
+   <hash n="oracle.ide.model.TechnologyScopeConfiguration">
+      <list n="technologyScope">
+         <string v="SOA"/>
+      </list>
+   </hash>
+   <hash n="oracle.jdevimpl.config.JProjectPaths">
+      <url n="outputDirectory" path="classes/"/>
+   </hash>
+</jpr:project>

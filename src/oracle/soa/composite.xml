@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<composite name="HelloWorldComposite"
+           xmlns="http://xmlns.oracle.com/sca/1.0"
+           xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy"
+           xmlns:orawsp="http://schemas.oracle.com/ws/2006/01/policy"
+           xmlns:ui="http://xmlns.oracle.com/soa/designer/"
+           revision="1.0">
+
+  <service name="HelloWorldService" ui:wsdlLocation="wsdl/HelloWorld.wsdl">
+    <interface.wsdl interface="http://helloworld.example.com/HelloWorld#wsdl.interface(HelloWorld)"/>
+    <binding.ws port="http://helloworld.example.com/HelloWorld#wsdl.port(HelloWorldPort)" location="wsdl/HelloWorld.wsdl" soapVersion="1.1">
+      <wsp:PolicyReference URI="oracle/http_basic_auth_policy" orawsp:category="security"/>
+    </binding.ws>
+  </service>
+
+  <component name="HelloWorldBPEL">
+    <implementation.bpel src="bpel/HelloWorldBPEL.bpel"/>
+  </component>
+
+  <wire service="HelloWorldService" component="HelloWorldBPEL"/>
+</composite>

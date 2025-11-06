@@ -1,0 +1,8 @@
+<adapter-config name="Empty" adapter="EmptyAdapter" wsdlLocation="HelloWorld.wsdl" xmlns="http://platform.integration.oracle/blocks/adapter/fw/metadata">
+  <connection-factory location="eis/Empty/EmptyAdapter"/>
+  <endpoint-interaction>
+    <interaction-spec className="EmptyInteractionSpec">
+    </interaction-spec>
+  </endpoint-interaction>
+
+</adapter-config>

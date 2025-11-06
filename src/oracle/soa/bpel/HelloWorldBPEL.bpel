@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<process
+    name="HelloWorldBPEL"
+    targetNamespace="http://helloworld.example.com/HelloWorldBPEL"
+    xmlns="http://docs.oasis-open.org/wsbpel/2.0/process/executable"
+    xmlns:bpel="http://docs.oasis-open.org/wsbpel/2.0/process/executable"
+    xmlns:ns1="http://helloworld.example.com/HelloWorld"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+    <import namespace="http://helloworld.example.com/HelloWorld" location="../wsdl/HelloWorld.wsdl" importType="http://schemas.xmlsoap.org/wsdl/"/>
+
+    <partnerLinks>
+        <partnerLink name="HelloWorldService" partnerLinkType="ns1:HelloWorldPLT" myRole="HelloWorldProvider"/>
+    </partnerLinks>
+
+    <variables>
+        <variable name="inputVariable" messageType="ns1:HelloWorldRequestMessage"/>
+        <variable name="outputVariable" messageType="ns1:HelloWorldResponseMessage"/>
+    </variables>
+
+    <sequence>
+        <receive name="receiveInput" partnerLink="HelloWorldService" portType="ns1:HelloWorld" operation="sayHello" variable="inputVariable" createInstance="yes"/>
+        <assign name="assignOutput">
+            <copy>
+                <from expression="if(bpws:empty(bpws:getVariableData('inputVariable', 'parameters/name')), 'Hello, World!', concat('Hello, ', bpws:getVariableData('inputVariable', 'parameters/name'), '!'))"/>
+                <to variable="outputVariable" part="parameters" query="/ns1:HelloWorldResponse/ns1:greeting"/>
+            </copy>
+        </assign>
+        <reply name="replyOutput" partnerLink="HelloWorldService" portType="ns1:HelloWorld" operation="sayHello" variable="outputVariable"/>
+    </sequence>
+</process>

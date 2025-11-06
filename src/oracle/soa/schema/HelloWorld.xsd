@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema targetNamespace="http://helloworld.example.com/HelloWorld"
+        elementFormDefault="qualified"
+        xmlns="http://www.w3.org/2001/XMLSchema">
+
+    <element name="HelloWorldRequest">
+        <complexType>
+            <sequence>
+                <element name="name" type="string" minOccurs="0"/>
+            </sequence>
+        </complexType>
+    </element>
+
+    <element name="HelloWorldResponse">
+        <complexType>
+            <sequence>
+                <element name="greeting" type="string"/>
+            </sequence>
+        </complexType>
+    </element>
+</schema>
